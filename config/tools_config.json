@@ -1,0 +1,51 @@
+{
+  "mcp_servers": {
+    "filesystem": {
+      "url": "https://www.claudemcp.com/servers/filesystem",
+      "workspace_path": "./workspace",
+      "allowed_operations": [
+        "read_file",
+        "write_file",
+        "create_directory",
+        "list_directory",
+        "delete_file"
+      ],
+      "restrictions": {
+        "base_path": "./workspace",
+        "max_file_size": "10MB",
+        "allowed_extensions": [
+          ".py", ".json", ".yaml", ".yml", ".txt", ".md", 
+          ".html", ".css", ".js", ".sql", ".env", ".toml"
+        ]
+      }
+    },
+    "terminal": {
+      "command": "npx",
+      "args": [
+        "@dillip285/mcp-terminal",
+        "--allowed-paths",
+        "./workspace"
+      ],
+      "allowed_commands": [
+        "pytest",
+        "uvicorn",
+        "ls",
+        "echo",
+        "pip",
+        "python",
+        "cd",
+        "mkdir",
+        "cat",
+        "grep"
+      ],
+      "timeout": 300,
+      "working_directory": "./workspace"
+    }
+  },
+  "agent_tool_mapping": {
+    "architect": [],
+    "coder": ["filesystem"],
+    "ops": ["terminal"],
+    "reviewer": ["filesystem"]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "model_name": "moonshotai/kimi-k2-instruct-0905",
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "top_p": 0.9,
+  "stream": false,
+  "use_cases": [
+    "code_generation",
+    "simple_tasks",
+    "quick_responses",
+    "file_operations"
+  ],
+  "fallback_models": [
+    "mixtral-8x7b-32768",
+    "llama3-8b-8192"
+  ],
+  "provider": "groq",
+  "rate_limit": {
+    "requests_per_minute": 20,
+    "delay_between_calls": 3.5,
+    "retry_attempts": 3,
+    "exponential_backoff": true
+  }
+}
